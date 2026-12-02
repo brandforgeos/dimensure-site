@@ -11,61 +11,29 @@
  "cta_buttons": [["Schedule a call", "contact.html"], ["Try a Trial Check", "contact.html"]]
 }
 -->
-<section class="dev-hero">
- <div class="wrap hero-grid">
-  <div>
-   <span class="dev-kicker">Dimensure Design Audit</span>
-   <h1>14 missing gullies, found on the drawings</h1>
-   <p class="lead">Your groundworks, roads and sewers drawings are checked before work starts, including where they don't tie in. On one development the audit found 14 places where water would have stood on the finished road with no gully to take it. This is the 3D model and report the developer received.</p>
-   <div class="hero-actions"><a class="btn" href="#model">Open the 3D model</a><a class="btn ghost" href="#report">See the report</a></div>
-  </div>
-  <div class="hero-media">{{IMG:design-audit|Groundworks drainage and levels drawings marked up with highlighted problem areas|eager}}<span class="crosshair" aria-hidden="true"></span></div>
+<section class="dev-hero short">
+ <div class="wrap">
+  <span class="dev-kicker">Dimensure Design Audit</span>
+  <h1>14 missing gullies, found on the drawings</h1>
+  <p class="lead">Drawings checked before work starts. Turn on the rain in the model: red shows water standing with no gully to take it. The report gives the detail.</p>
  </div>
 </section>
 
 <section class="section tight" id="model">
  <div class="wrap">
-  <div class="section-head"><span class="dev-kicker">Case study · 3D model</span><h2>Watch where the water goes</h2><p class="lead">Every road at true scale with every gully on the drawing. Turn on the rain: green grates are working, red marks water standing where the channel can't reach a gully. Switch on the added gullies to see the fix.</p></div>
-  <!-- MODEL: replace data-src with the anonymised 14-gully model once it is copied to the site (see tools/dev-tracking/README.md). -->
-  <div class="dev-frame" data-src="https://app.dimensure.co.uk/samples/28295d432b2cd9597d4d/model.html" data-title="Surface water flow model" data-model="model-design-audit">
+  <!-- MODEL: served trimmed by model.php. To use the 14-gully model, add it to $MODELS in src/dev/model.php (see tools/dev-tracking/README.md). -->
+  <div class="dev-frame model" data-src="model.php?m=design-audit" data-title="Surface water flow model" data-model="model-design-audit">
    <div class="poster">
     <img src="images/pointcloud-road-1536.webp" alt="" loading="lazy">
     <h3>Surface water flow model</h3>
     <p>Interactive 3D. Works on a phone, tablet or computer.</p>
     <button class="btn load" type="button">Open the 3D model</button>
    </div>
-   <a class="btn small open" href="https://app.dimensure.co.uk/samples/28295d432b2cd9597d4d/model.html" target="_blank" rel="noopener" hidden>Full screen ↗</a>
   </div>
- </div>
-</section>
-
-<section class="section light" id="report">
- <div class="wrap split top">
-  <div class="prose">
-   <span class="dev-kicker">The report that comes with it</span>
-   <h2>Every finding, located and explained</h2>
-   <p>The model comes with a written report. Page 1 is a plain summary of what was found and what to raise with the designer. The pages after it locate each finding on the drawing, show why it matters and estimate what it would cost to put right if it was only found on site.</p>
-   <ul>
-    <li>Ponding and low points with no gully</li>
-    <li>Falls, camber and crossfall against the road design</li>
-    <li>Kerb, drainage and levels drawings that don't tie in</li>
-    <li>Details and specifications missing from the layout drawings</li>
-   </ul>
-  </div>
-  <!-- REPORT: replace this box with the anonymised 14-gully report card (same markup as the plot & road page) once the PDF is approved. -->
-  <div class="dev-pending" data-pending="design-audit-report">
-   <b>Example report</b><br>The anonymised report for this case study will appear here.
-  </div>
- </div>
-</section>
-
-<section class="section">
- <div class="wrap">
-  <div class="section-head"><h2>Why check the drawings first</h2><p class="lead">A missing gully drawn in at design stage costs a few hundred pounds. Found after the surface course is down, it means saw-cutting the road, lifting kerbs and a return visit from the surfacing gang.</p></div>
-  <div class="dev-cards">
-   <div class="dev-card"><div><h3>Any project</h3><p>Estate roads, shared surfaces, car parks and plots, for developers, contractors and designers.</p></div></div>
-   <div class="dev-card"><div><h3>Queries, not instructions</h3><p>Findings go to your designer as queries to confirm, so nothing changes on site without their say-so.</p></div></div>
-   <div class="dev-card"><div><h3>From £495 per site</h3><p>A fixed price agreed before the check starts, with every report kept in your online portal.</p></div></div>
+  <div class="dev-actions">
+   <!-- REPORT: swap this button for a .dev-sheet[data-rep] report card (same as the plot & road page) once the anonymised PDF is approved. -->
+   <button class="btn" type="button" disabled data-pending="design-audit-report">PDF report – example coming soon</button>
+   <a class="btn ghost" href="model.php?m=design-audit" data-model="model-design-audit">Full screen</a>
   </div>
  </div>
 </section>

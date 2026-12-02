@@ -2,7 +2,7 @@
 """Developer email landing pages (noindex, reached from tracked email links).
 
 Run after build.py:  python3 build.py && python3 build_dev.py
-Sources are in src/dev/ (pages, scripts, styles, dev-track.php). Pages use the site header and the
+Sources are in src/dev/ (pages, scripts, styles, dev-track.php, model.php). Pages use the site header and the
 "Other services" bar, a short footer, no structured data, and are never in the sitemap, llms.txt or menus.
 """
 import base64, io, json, re, shutil
@@ -32,8 +32,10 @@ def nav(cur):
     here = ' aria-current="page"'
     items = "".join(f'<a href="{s}"{here if s == cur else ""}><span class="dev-ico {i}" aria-hidden="true"></span>{B.esc(n)}</a>'
                     for s, n, i in PAGES)
-    return (f'<nav class="dev-nav" aria-label="Other services"><div class="wrap"><span class="lbl">Other services</span>'
-            f'{items}<a href="developers.html"{here if cur == "developers.html" else ""}>All services</a></div></nav>')
+    home = (f'<a class="home" href="developers.html"{here if cur == "developers.html" else ""}>'
+            f'{"All services" if cur == "developers.html" else "&larr; All services"}</a>')
+    return (f'<nav class="dev-nav" aria-label="Other services"><div class="wrap">{home}<span class="lbl">Other services</span>'
+            f'{items}</div></nav>')
 
 
 def cards():
@@ -88,6 +90,7 @@ def main():
         if f.suffix in (".css", ".js"):
             shutil.copy(f, out / "assets" / f.name)
     shutil.copy(DEV / "dev-track.php", out / "dev-track.php")
+    shutil.copy(DEV / "model.php", out / "model.php")
     if PACK.exists():
         shutil.copytree(PACK / "v3", out / "images" / "dev" / "reports", dirs_exist_ok=True)
         (out / "downloads" / "dev").mkdir(parents=True, exist_ok=True)
