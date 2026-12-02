@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Developer email links – Dimensure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F7F6;--card:#fff;--ink:#0B222C;--muted:#4A616B;--line:#dbe4e1;--navy:#071820;--mint:#8ED8BF;--green:#0E8F6E;--warn:#B4532A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2{font-family:"Barlow Semi Condensed",system-ui,sans-serif;font-weight:700;line-height:1.1;margin:0}
+header{background:var(--navy);color:#F2F5F4;padding:22px max(4vw,16px)}
+header .in,main{max-width:1100px;margin:0 auto}
+header img{width:200px;display:block;margin-bottom:14px}
+header h1{font-size:30px}
+header p{margin:6px 0 0;color:#A9BDB8}
+main{padding:22px max(4vw,16px) 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:20px}
+h2{font-size:22px;margin-bottom:10px}
+.sub{color:var(--muted);margin:0 0 14px}
+form{display:grid;grid-template-columns:1fr 1fr 1fr 1.2fr auto;gap:10px;align-items:end}
+@media(max-width:860px){form{grid-template-columns:1fr}}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--muted)}
+input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;min-height:44px;color:var(--ink);background:#fff}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:1px}
+button,.b{font:600 14px/1 "IBM Plex Sans",system-ui,sans-serif;border:0;border-radius:8px;min-height:44px;padding:0 16px;cursor:pointer;background:var(--navy);color:#fff;display:inline-flex;align-items:center;text-decoration:none}
+button.ghost,.b.ghost{background:transparent;color:var(--green);border:1px solid var(--line)}
+button.small,.b.small{min-height:34px;padding:0 10px;font-size:13px}
+.made{margin-top:14px;padding:14px;border-radius:8px;background:#F1FAF6;border-left:3px solid var(--green);display:none}
+.made .acts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.made ul{margin:0;padding-left:18px;font-size:13.5px;word-break:break-all}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:8px;border-bottom:2px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.wide{overflow-x:auto}
+.who{font-weight:600}
+.muted{color:var(--muted)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:#F1FAF6;color:var(--green);margin:0 4px 4px 0;white-space:nowrap}
+.pill.dl{background:#FFF1EA;color:var(--warn)}
+.pill.hot{background:#0E8F6E;color:#fff}
+.pill.team{background:#EEF1F3;color:var(--muted)}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:6px}
+.toggle{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
+.toggle input{min-height:auto;width:18px;height:18px}
+#gate{display:none}
+.empty{color:var(--muted);padding:10px 0}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div style="font:700 26px/1 'Barlow Semi Condensed',system-ui,sans-serif;letter-spacing:.18em;margin-bottom:14px">DIMENSURE</div>
+  <h1>Developer email links<span id="envtag" style="font-size:15px;color:#8ED8BF;margin-left:10px"></span></h1>
+  <p>Make one tracked email per person. See who opened it, which services they looked at, and what they read. Team only.</p>
+</div></header>
+<main>
+  <div class="card" id="gate">
+    <h2>Sign in first</h2>
+    <p class="sub">This page uses your Dimensure portal login. Sign in to the portal on this device, then come back to this page.</p>
+    <a class="b" href="/login">Sign in to the portal</a>
+  </div>
+
+  <div id="app" hidden>
+    <div class="card">
+      <h2>Make a tracked email</h2>
+      <p class="sub">Fill in who it's for. You get the email ready to send, with their first name in and every service link tracked to them. Each link opens the matching page on dimensure.co.uk, with "Other services" along the top.</p>
+      <form id="mk">
+        <label>First name<input name="first" required maxlength="40" placeholder="e.g. John"></label>
+        <label>Surname<input name="last" maxlength="40" placeholder="e.g. Smith"></label>
+        <label>Company<input name="company" maxlength="80" placeholder="e.g. Developer Ltd"></label>
+        <label>Note (optional)<input name="note" maxlength="160" placeholder="e.g. Technical director"></label>
+        <button type="submit">Make email</button>
+      </form>
+      <div class="made" id="made">
+        <div class="acts">
+          <button class="small" id="copyHtml" type="button">Copy email (HTML)</button>
+          <a class="b small ghost" id="dlHtml" href="#" download>Download email</a>
+          <a class="b small ghost" id="preview" href="#" target="_blank" rel="noopener">Preview pages</a>
+        </div>
+        <div class="muted" style="font-size:13px;margin-bottom:6px">Links in this person's email:</div>
+        <ul id="madeLinks"></ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row"><h2>Visits</h2><label class="toggle"><input type="checkbox" id="showteam"> Show our own views</label></div>
+      <div class="wide"><table><thead><tr><th>When</th><th>Who</th><th>Device</th><th>Time</th><th>What they looked at</th></tr></thead><tbody id="visits"></tbody></table></div>
+      <div class="empty" id="novisits" hidden>No visits yet.</div>
+    </div>
+
+    <div class="card">
+      <h2>Tracked emails</h2>
+      <div class="wide"><table><thead><tr><th>Sent to</th><th>Made</th><th>Opens</th><th>Last opened</th><th></th></tr></thead><tbody id="links"></tbody></table></div>
+      <div class="empty" id="nolinks" hidden>No tracked emails yet.</div>
+    </div>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(async function () {
+  const PACK = 'developers';
+  // app-test.dimensure.co.uk uses the Dimensure Test project and the preview pages; app.dimensure.co.uk the live ones
+  const TEST = location.hostname === 'app-test.dimensure.co.uk';
+  const SITE = TEST ? 'https://app-test.dimensure.co.uk/developers-preview/' : 'https://dimensure.co.uk/';
+  const SB = TEST ? ['https://fywbmalzezepmlryndqd.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ5d2JtYWx6ZXplcG1scnluZHFkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2MzMxMjgsImV4cCI6MjExMTIwOTEyOH0.jxe3pYjUiypksuxnb_dvYVMDHMU8cWDt_0PekVFJHBk']
+                  : ['https://ivmdqsxnnstvxcspdmov.supabase.co', 'sb_publishable_F2uNQloiqeJpULmaSLMQAQ_L8Xs58l5'];
+  const PAGES = [['developers-design-audit', 'Design Audit'], ['developers-plot-road-scans', 'Plot & road scans'], ['developers-condition-survey', 'Condition Survey'],
+                 ['developers-qc-plot-records', 'QC Plot Records'], ['developers-she-site', 'SHE Site'], ['developers', 'All services']];
+  const NAME = Object.fromEntries(PAGES.map(([s, n]) => ['svc-' + s, n]));
+  const TITLES = Object.assign({}, NAME, { 'demo-01': 'Road Surfacing – binder course report', 'demo-02': 'Road Formation report', 'demo-03': 'Road Surfacing – base and binder report',
+    'demo-04': 'Substructure & Internal Drainage report', 'demo-05': 'Plot / Oversite report', 'model-design-audit': 'Design Audit 3D model', 'model-condition': 'Condition 3D model' });
+  const sb = supabase.createClient(SB[0], SB[1], { auth: { persistSession: true, autoRefreshToken: true } });
+  const $ = (id) => document.getElementById(id);
+  if (TEST) $('envtag').textContent = 'TEST';
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const when = (t) => new Date(t).toLocaleString('en-GB', { timeZone: 'Europe/London', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const dur = (s) => s < 60 ? s + ' sec' : Math.floor(s / 60) + ' min ' + (s % 60 ? (s % 60) + ' sec' : '');
+
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) { $('gate').style.display = 'block'; return; }
+  const { data: me } = await sb.from('profiles').select('id, side').eq('id', session.user.id).maybeSingle();
+  if (!me || me.side !== 'team') { $('gate').style.display = 'block'; $('gate').querySelector('p').textContent = 'This page is for the Dimensure team only.'; return; }
+  $('app').hidden = false;
+
+  const template = await fetch('developer-email.template.html', { cache: 'no-store' }).then((r) => r.text());
+  const firstOf = (l) => (l.note || '').match(/^first:([^|]*)/)?.[1] || (l.sent_to || '').split(' ')[0] || 'there';
+  const emailFor = (l) => template.split('https://dimensure.co.uk/developers').join(SITE + 'developers').split('{{R}}').join(encodeURIComponent(l.code)).split('{{FIRST_NAME}}').join(esc(firstOf(l)));
+  const linksFor = (code) => PAGES.slice(0, 5).map(([s, n]) => [n, SITE + s + '.html?r=' + code]);
+
+  let links = [], visits = [];
+  async function load() {
+    const [l, v] = await Promise.all([
+      sb.from('sample_links').select('*').eq('pack', PACK).order('created_at', { ascending: false }),
+      sb.from('sample_visits').select('*').eq('pack', PACK).order('started_at', { ascending: false }).limit(300),
+    ]);
+    links = l.data || []; visits = v.data || [];
+    render();
+  }
+  const noteText = (n) => (n || '').replace(/^first:[^|]*\|?\s*/, '');
+  function label(v) {
+    const l = links.find((x) => x.id === v.link_id);
+    if (l) return '<span class="who">' + esc(l.sent_to) + '</span>' + (l.company ? '<br><span class="muted">' + esc(l.company) + '</span>' : '');
+    return v.code ? '<span class="who">Unknown link</span><br><span class="muted">code ' + esc(v.code) + '</span>' : '<span class="who">No code</span><br><span class="muted">page opened without a tracked link</span>';
+  }
+  function looked(v) {
+    const out = [], r = v.reports || {};
+    for (const [id, x] of Object.entries(r)) {
+      if (id === 'contact') continue;
+      if (id.startsWith('svc-')) out.push('<span class="pill">' + esc(NAME[id] || id) + ' page' + (x.opened > 1 ? ' ×' + x.opened : '') + '</span>');
+      else if (id.startsWith('model-')) out.push('<span class="pill">Opened ' + esc(TITLES[id] || id) + '</span>');
+      else out.push('<span class="pill">' + esc(TITLES[id] || id) + (x.pages ? ' · read to page ' + (x.max_page || 1) + ' of ' + x.pages : '') + '</span>');
+    }
+    for (const d of v.downloads || []) out.push('<span class="pill dl">Downloaded ' + esc(TITLES[d.item] || d.item) + '</span>');
+    if (r.contact) out.push('<span class="pill hot">Clicked "Schedule a call / Trial Check"</span>');
+    return out.length ? out.join('') : '<span class="muted">Opened a page only</span>';
+  }
+  function render() {
+    const show = $('showteam').checked;
+    const vs = visits.filter((v) => show || !v.team_viewer);
+    $('visits').innerHTML = vs.map((v) => '<tr><td>' + when(v.started_at) + '</td><td>' + label(v) + (v.team_viewer ? '<br><span class="pill team">Our own view</span>' : '') +
+      '</td><td>' + esc(v.device || '') + '<br><span class="muted">' + esc(v.browser || '') + '</span></td><td>' + dur(v.seconds || 0) + '</td><td>' + looked(v) + '</td></tr>').join('');
+    const own = visits.filter((v) => v.team_viewer).length;
+    $('novisits').hidden = vs.length > 0;
+    $('novisits').textContent = (!show && own) ? 'No visits from other people yet. ' + own + ' of our own view' + (own > 1 ? 's are' : ' is') + ' hidden.' : 'No visits yet.';
+    const live = links.filter((l) => !l.archived_at);
+    $('links').innerHTML = live.map((l) => {
+      const all = visits.filter((v) => v.link_id === l.id), lv = all.filter((v) => !v.team_viewer);
+      return '<tr><td><span class="who">' + esc(l.sent_to) + '</span>' + (l.company ? '<br><span class="muted">' + esc(l.company) + '</span>' : '') + (noteText(l.note) ? '<br><span class="muted">' + esc(noteText(l.note)) + '</span>' : '') +
+        '</td><td>' + when(l.created_at) + '</td><td>' + lv.length + '</td><td>' + (lv[0] ? when(lv[0].started_at) : '<span class="muted">Not opened yet</span>') +
+        '</td><td><button class="small ghost" data-email="' + esc(l.id) + '">Copy email</button> <button class="small ghost" data-arch="' + esc(l.id) + '">Remove</button></td></tr>';
+    }).join('');
+    $('nolinks').hidden = live.length > 0;
+  }
+  async function copyHtml(html, btn) {
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([html], { type: 'text/plain' }) })]);
+      const t = btn.textContent; btn.textContent = 'Copied – paste into a new email'; setTimeout(() => (btn.textContent = t), 2500);
+    } catch { try { await navigator.clipboard.writeText(html); btn.textContent = 'Copied as HTML code'; } catch { alert('Copy was blocked: use Download email instead.'); } }
+  }
+  function show(l) {
+    const html = emailFor(l);
+    $('madeLinks').innerHTML = linksFor(l.code).map(([n, u]) => '<li><b>' + esc(n) + ':</b> ' + esc(u) + '</li>').join('');
+    $('dlHtml').href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    $('dlHtml').setAttribute('download', 'Dimensure email - ' + l.sent_to.replace(/[^\w -]/g, '') + '.html');
+    $('preview').href = SITE + 'developers-design-audit.html?r=' + l.code + '&t=1';
+    $('copyHtml').onclick = (e) => copyHtml(html, e.target);
+    $('made').style.display = 'block';
+  }
+  $('showteam').addEventListener('change', render);
+  $('links').addEventListener('click', async (e) => {
+    const c = e.target.closest('[data-email]'), a = e.target.closest('[data-arch]');
+    if (c) { const l = links.find((x) => x.id === c.dataset.email); if (l) { show(l); copyHtml(emailFor(l), c); } }
+    if (a && confirm('Remove this person from the list? Their visits are kept and their links keep working.')) {
+      await sb.from('sample_links').update({ archived_at: new Date().toISOString() }).eq('id', a.dataset.arch); load();
+    }
+  });
+  $('mk').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target), btn = e.target.querySelector('button');
+    const abc = 'abcdefghjkmnpqrstuvwxyz23456789', a = new Uint8Array(8); crypto.getRandomValues(a);
+    const code = Array.from(a, (x) => abc[x % abc.length]).join('');
+    const first = f.get('first').trim(), last = (f.get('last') || '').trim(), note = (f.get('note') || '').trim();
+    btn.disabled = true;
+    const { data, error } = await sb.from('sample_links').insert({ pack: PACK, code, sent_to: (first + ' ' + last).trim(), company: (f.get('company') || '').trim() || null,
+      note: 'first:' + first + (note ? ' | ' + note : ''), created_by: me.id }).select('*').single();
+    btn.disabled = false;
+    if (error) { alert('That email could not be made: ' + error.message); return; }
+    e.target.reset(); show(data); load();
+  });
+  load();
+  setInterval(load, 60000);
+})();
+</script>
+</body>
+</html>

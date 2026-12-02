@@ -1,0 +1,18 @@
+# TEST preview of the developer pages (app-test.dimensure.co.uk/developers-preview/). Not indexed.
+Options -Indexes
+<IfModule mod_headers.c>
+Header set X-Robots-Tag "noindex, nofollow"
+Header set Cache-Control "no-cache"
+</IfModule>
+DirectoryIndex developers.html
+RewriteEngine On
+# Renamed app screenshots are made on first request from the live originals + patches
+RewriteRule ^images/dev/app/([a-z0-9_-]+)\.webp$ shot.php?i=$1 [L,QSA]
+# Example report pages and PDFs come from the existing sample pack
+RewriteRule ^images/dev/reports/(d[1-5]-[0-9]{2}\.webp)$ https://app.dimensure.co.uk/samples/28295d432b2cd9597d4d/v3/$1 [R=302,L]
+RewriteRule ^downloads/dev/(DEMO-0[1-5]\.pdf)$ https://app.dimensure.co.uk/samples/28295d432b2cd9597d4d/pdf/$1 [R=302,L]
+# Everything else the pages use (site images, favicon, other pages) comes from the live site
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(images/.*|favicon\.svg|favicon-32\.png|apple-touch-icon\.png|downloads/.*)$ https://dimensure.co.uk/$1 [R=302,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^((?!developers)[a-z0-9-]+\.html)$ https://dimensure.co.uk/$1 [R=302,L]
