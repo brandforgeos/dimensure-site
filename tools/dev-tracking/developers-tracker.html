@@ -110,7 +110,8 @@ td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
   const NAME = Object.fromEntries(PAGES.map(([s, n]) => ['svc-' + s, n]));
   const TITLES = Object.assign({}, NAME, { 'demo-01': 'Road Surfacing – binder course report', 'demo-02': 'Road Formation report', 'demo-03': 'Road Surfacing – base and binder report',
     'demo-04': 'Substructure & Internal Drainage report', 'demo-05': 'Plot / Oversite report', 'model-design-audit': 'Design Audit 3D model', 'model-condition': 'Condition 3D model' });
-  const sb = supabase.createClient(SB[0], SB[1], { auth: { persistSession: true, autoRefreshToken: true } });
+  // The test portal keeps its login under the live project's key name (test-env.js rewrites its calls to the test project), so read the same key here
+  const sb = supabase.createClient(SB[0], SB[1], { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'sb-ivmdqsxnnstvxcspdmov-auth-token' } });
   const $ = (id) => document.getElementById(id);
   if (TEST) $('envtag').textContent = 'TEST';
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
