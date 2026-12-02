@@ -1,0 +1,9 @@
+/* Sign-in panel: white Dimensure logo with tagline (Brand Kit 2026 brand3/logo_cover.png). Form unchanged. */
+.auth .art .logo { display: block; width: 260px; max-width: 100%; aspect-ratio: 2897 / 773; height: auto; font-size: 0; letter-spacing: 0; background: url(/brand/logo_cover.png) no-repeat center / contain; position: relative; z-index: 1; }
+.auth .art .logo > * { display: none; }
+@media (max-width: 860px) {
+  .auth { grid-template-rows: auto 1fr; }
+  .auth .art { min-height: 0; padding: 22px 24px; align-items: center; justify-content: center; }
+  .auth .art::before, .auth .art::after { display: none; }
+  .auth .art .logo { width: 230px; }
+}
