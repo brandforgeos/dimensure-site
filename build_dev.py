@@ -38,6 +38,13 @@ def nav(cur):
             f'{items}</div></nav>')
 
 
+def dev_header(cur):
+    """Own header for the developer pages: logo and one button, no main-website menu."""
+    btn = "" if cur == "developers-contact.html" else '<a class="btn small" href="developers-contact.html">Book a call</a>'
+    return (f'<a class="skip" href="#main">Skip to content</a>\n<header class="site-header dev-head"><div class="wrap head-in">'
+            f'<a class="brand" href="developers.html" aria-label="Dimensure – all services">{B.LOGO}</a>{btn}</div></header>')
+
+
 def cards():
     return '<div class="dev-cards">' + "".join(
         f'<a class="dev-card" href="{s}"><span class="dev-ico big {i}" aria-hidden="true"></span><div><h3>{B.esc(n)}</h3><p>{BLURBS[s]}</p></div></a>'
@@ -46,9 +53,9 @@ def cards():
 
 def footer():
     e = B.SITE["email"]
-    return (f'<footer class="site-footer"><div class="wrap">\n<div class="foot-top"><a class="brand" href="index.html" aria-label="Dimensure home">{B.LOGO}</a>\n'
+    return (f'<footer class="site-footer"><div class="wrap">\n<div class="foot-top"><a class="brand" href="developers.html" aria-label="Dimensure – all services">{B.LOGO}</a>\n'
             f'<p class="foot-tag">{B.SITE["tagline"]}</p></div>\n<p class="legal"><a href="mailto:{e}">{e}</a> &middot; Dimensure Ltd &middot; '
-            f'Company no. 17572991 &middot; <a href="privacy.html">Privacy</a></p>\n</div></footer>')
+            f'Company no. 17572991 &middot; <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p>\n</div></footer>')
 
 
 def page(slug, meta, body):
@@ -71,11 +78,11 @@ def page(slug, meta, body):
 <script src="assets/found.js" defer></script><script src="assets/dev-track.js" defer></script>
 </head>
 <body>
-{B.header("")}
+{dev_header(slug)}
 {nav(slug)}
 <main id="main">
 {body}
-{B.cta_block(meta)}
+{"" if meta.get("no_cta") else B.cta_block(meta)}
 </main>
 {footer()}
 </body>

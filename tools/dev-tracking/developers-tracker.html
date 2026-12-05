@@ -106,7 +106,7 @@ td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
   const SB = TEST ? ['https://fywbmalzezepmlryndqd.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ5d2JtYWx6ZXplcG1scnluZHFkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2MzMxMjgsImV4cCI6MjExMTIwOTEyOH0.jxe3pYjUiypksuxnb_dvYVMDHMU8cWDt_0PekVFJHBk']
                   : ['https://ivmdqsxnnstvxcspdmov.supabase.co', 'sb_publishable_F2uNQloiqeJpULmaSLMQAQ_L8Xs58l5'];
   const PAGES = [['developers-design-audit', 'Design Audit'], ['developers-plot-road-scans', 'Plot & road scans'], ['developers-condition-survey', 'Condition Survey'],
-                 ['developers-qc-plot-records', 'QC Plot Records'], ['developers-she-site', 'SHE Site'], ['developers', 'All services']];
+                 ['developers-qc-plot-records', 'QC Plot Records'], ['developers-she-site', 'SHE Site'], ['developers', 'All services'], ['developers-contact', 'Contact form']];
   const NAME = Object.fromEntries(PAGES.map(([s, n]) => ['svc-' + s, n]));
   const TITLES = Object.assign({}, NAME, { 'demo-01': 'Road Surfacing – binder course report', 'demo-02': 'Road Formation report', 'demo-03': 'Road Surfacing – base and binder report',
     'demo-04': 'Substructure & Internal Drainage report', 'demo-05': 'Plot / Oversite report', 'model-design-audit': 'Design Audit 3D model', 'model-condition': 'Condition 3D model' });
@@ -154,6 +154,7 @@ td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
     }
     for (const d of v.downloads || []) out.push('<span class="pill dl">Downloaded ' + esc(TITLES[d.item] || d.item) + '</span>');
     if (r.contact) out.push('<span class="pill hot">Clicked "Schedule a call / Trial Check"</span>');
+    if (r.contact && (r.contact.from || []).includes('svc-developers-contact')) out.push('<span class="pill hot">Sent an enquiry</span>');
     return out.length ? out.join('') : '<span class="muted">Opened a page only</span>';
   }
   function render() {

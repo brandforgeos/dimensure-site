@@ -68,3 +68,19 @@
 .dev-actions .btn[disabled]{opacity:.55;cursor:default}
 .dev-nav a.home{font-weight:600;border-color:var(--mint)}
 .dev-nav a.home+.lbl{margin-left:6px}
+.dev-head .head-in{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dev-contact{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:36px;align-items:start}
+.dev-contact .form{display:flex;flex-direction:column;gap:14px}
+.dev-contact .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dev-contact label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.dev-contact input:not([type=radio]),.dev-contact select,.dev-contact textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--ink-2);color:var(--text)}
+.dev-contact .note{font-size:13px;color:var(--muted);font-weight:400}
+.dev-choice{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0;display:flex;flex-wrap:wrap;gap:8px 22px}
+.dev-choice legend{font-size:14px;font-weight:600;padding:0 6px}
+.dev-choice label{display:flex;align-items:center;gap:8px;font-weight:500;margin:0;cursor:pointer}
+.dev-choice input{accent-color:var(--mint);width:18px;height:18px}
+.dev-contact-side{border:1px solid var(--line);border-radius:var(--r);padding:22px;background:var(--ink-2)}
+.dev-contact-side h2{font-size:1.2rem;margin:0 0 8px}
+.dev-contact-side p{margin:0 0 10px}
+.dev-contact-side .btn{margin-top:8px}
+@media (max-width:760px){.dev-contact{grid-template-columns:1fr}.dev-contact .row{grid-template-columns:1fr}}

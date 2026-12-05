@@ -31,14 +31,14 @@
   // carry the code and visit on every link to another developer page (and to contact, so the enquiry can be matched up)
   function carry(a) {
     var h = a.getAttribute('href') || '';
-    if (!/^(developers[\w-]*\.html|contact\.html)(#.*)?$/.test(h)) return;
+    if (!/^(developers[\w-]*\.html|contact\.html)(\?[^#]*)?(#.*)?$/.test(h)) return;
     a.addEventListener('click', function () {
-      var parts = h.split('#'), p = new URLSearchParams();
+      var hash = h.split('#'), base = hash[0].split('?'), p = new URLSearchParams(base[1] || '');
       if (r) p.set('r', r);
       if (team) p.set('t', '1');
       p.set('v', visit); p.set('s', String(now()));
-      a.href = parts[0] + '?' + p.toString() + (parts[1] ? '#' + parts[1] : '');
-      if (/^contact\.html/.test(h)) send('contact', { item: 'svc-' + page }, true);
+      a.href = base[0] + '?' + p.toString() + (hash[1] ? '#' + hash[1] : '');
+      if (/^(developers-)?contact\.html/.test(h)) send('contact', { item: 'svc-' + page }, true);
     });
   }
   document.querySelectorAll('a[href]').forEach(carry);
@@ -65,6 +65,8 @@
   window.DimDevTrack = {
     report: function (id, pages) { send('report', { item: id, page: 1, pages: pages }); },
     page: function (id, p, pages) { send('page', { item: id, page: p, pages: pages }); },
-    download: function (id) { send('download', { item: id }); }
+    download: function (id) { send('download', { item: id }); },
+    enquiry: function () { send('contact', { item: 'svc-developers-contact' }, true); },
+    code: r
   };
 })();

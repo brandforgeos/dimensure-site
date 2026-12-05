@@ -1,0 +1,62 @@
+<!--META
+{
+ "title": "Book a call or a Trial Check | Dimensure for Developers",
+ "description": "Book a call with Dimensure, or ask for a Trial Check on one of your sites.",
+ "noindex": true,
+ "dev": true,
+ "no_cta": true,
+ "page_type": "WebPage"
+}
+-->
+<section class="dev-hero short">
+ <div class="wrap">
+  <span class="dev-kicker">Talk to Dimensure</span>
+  <h1>Book a call or a Trial Check</h1>
+  <p class="lead">Tell us a little about your site. We'll come back the same working day to arrange a call, or to set up a Trial Check on a small area of a live site.</p>
+ </div>
+</section>
+
+<section class="section tight">
+ <div class="wrap dev-contact">
+  <form class="form" id="dev-enquiry" action="enquiry.php" method="POST">
+   <input type="hidden" name="page" id="dev-page" value="developers-contact">
+   <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px"><label for="website">Leave blank</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+   <fieldset class="dev-choice">
+    <legend>What would you like?</legend>
+    <label><input type="radio" name="want" value="A call" checked> A call to talk it through</label>
+    <label><input type="radio" name="want" value="A Trial Check"> A Trial Check on one of my sites</label>
+   </fieldset>
+   <div class="row">
+    <div><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
+    <div><label for="company">Company</label><input id="company" name="company" autocomplete="organization"></div>
+   </div>
+   <div class="row">
+    <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+    <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+   </div>
+   <div class="row">
+    <div><label for="service">Service</label>
+     <select id="service" name="service">
+      <option value="Design Audit" data-k="design-audit">Design Audit</option>
+      <option value="Plot & road scans" data-k="plot-road-scans">Plot &amp; road scans</option>
+      <option value="Condition Survey" data-k="condition-survey">Condition Survey</option>
+      <option value="QC Plot Records" data-k="qc-plot-records">QC Plot Records</option>
+      <option value="SHE Site" data-k="she-site">SHE Site</option>
+      <option value="Not sure yet" data-k="">Not sure yet</option>
+     </select></div>
+    <div><label for="location">Site town or postcode <span class="note">(optional)</span></label><input id="location" name="location" autocomplete="postal-code"></div>
+   </div>
+   <div><label for="message">Anything we should know? <span class="note">(optional)</span></label><textarea id="message" name="message" rows="4" placeholder="E.g. a good time to call, or the site and stage you have in mind."></textarea></div>
+   <p class="note" style="margin:0">We use your details only to reply to you. See our <a href="privacy.html" target="_blank" rel="noopener">privacy notice</a>.</p>
+   <button class="btn" type="submit">Send</button>
+   <p class="form-status" id="dev-status" role="status" hidden></p>
+  </form>
+  <aside class="dev-contact-side">
+   <h2>Prefer email?</h2>
+   <p><a href="mailto:info@dimensure.co.uk">info@dimensure.co.uk</a></p>
+   <p class="note">Drawings can be sent to the same address.</p>
+   <a class="btn ghost" href="developers.html">&larr; Back to all services</a>
+  </aside>
+ </div>
+</section>
+<script src="assets/dev-contact.js" defer></script>
